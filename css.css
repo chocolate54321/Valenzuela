@@ -1,0 +1,160 @@
+/* ==========================
+   Variables for easy theming
+========================== */
+:root {
+    --primary-color: #4facfe;
+    --secondary-color: #00f2fe;
+    --accent-color: #ff6a00;
+    --bg-color: #f0f4f8;
+    --card-bg: #ffffff;
+    --text-dark: #2c3e50;
+    --text-light: #555;
+    --shadow: rgba(0,0,0,0.1);
+    --border-radius: 12px;
+}
+
+/* ==========================
+   Global Styles
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* ==========================
+   Container / Card
+========================== */
+.container {
+    max-width: 800px;
+    background: var(--card-bg);
+    padding: 40px 50px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 40px var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px var(--shadow);
+}
+
+/* Decorative Gradient Overlay */
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, var(--accent-color), transparent 70%);
+    opacity: 0.1;
+    transform: rotate(30deg);
+    pointer-events: none;
+}
+
+/* ==========================
+   Headings
+========================== */
+h1 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 10px;
+    font-size: 1.8rem;
+}
+
+/* ==========================
+   Text & Paragraphs
+========================== */
+p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+p strong {
+    color: var(--text-dark);
+}
+
+/* ==========================
+   Education List
+========================== */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    background: #f7f9fc;
+    padding: 18px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+ul li:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+ul li strong {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+ul li span {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* ==========================
+   Responsive
+========================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    ul li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    ul li span {
+        margin-top: 5px;
+    }
+}
